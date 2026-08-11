@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Social Media & Free Time – Extension Ladder (A2)</title>
+  <style>
+    :root {
+      --c1: #e74c3c;
+      --c2: #e67e22;
+      --c3: #d4ac0d;
+      --c4: #27ae60;
+      --ink: #2c3e50;
+      --paper: #ffffff;
+      --soft: #f4f6f8;
+      --line: #d5dbe2;
+      --accent: #3498db;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: var(--soft);
+      margin: 0;
+      padding: 1rem;
+      line-height: 1.55;
+    }
+    .page {
+      max-width: 900px;
+      margin: 0 auto;
+      background: var(--paper);
+      padding: 2rem;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+    h1 { text-align: center; margin-bottom: 0.25rem; }
+    .subtitle { text-align: center; color: #62748e; font-size: 1.05rem; margin-bottom: 1.5rem; }
+    h2 { border-bottom: 2px solid var(--line); padding-bottom: 0.35rem; margin-top: 1.8rem; font-size: 1.25rem; }
+    h3 { margin-top: 1.4rem; margin-bottom: 0.4rem; font-size: 1.1rem; }
+    h4 { margin-top: 1rem; margin-bottom: 0.4rem; font-size: 1rem; color: #34495e; }
+
+    /* Ladder visual */
+    .ladder { display: flex; flex-direction: column; gap: 0.6rem; margin: 1rem 0; }
+    .rung { display: flex; align-items: stretch; border: 2px solid; border-radius: 6px; overflow: hidden; }
+    .rung-label { width: 110px; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 0.95rem; flex-shrink: 0; }
+    .rung-body { padding: 0.7rem 1rem; background: #fff; flex: 1; }
+    .rung-title { font-weight: bold; margin-bottom: 0.2rem; }
+    .rung-eg { color: #4b5563; font-style: italic; }
+    .rung-1 { border-color: var(--c1); } .rung-1 .rung-label { background: var(--c1); }
+    .rung-2 { border-color: var(--c2); } .rung-2 .rung-label { background: var(--c2); }
+    .rung-3 { border-color: var(--c3); } .rung-3 .rung-label { background: var(--c3); }
+    .rung-4 { border-color: var(--c4); } .rung-4 .rung-label { background: var(--c4); }
+
+    /* Questions */
+    .questions { columns: 2; column-gap: 2rem; padding-left: 1.2rem; }
+    .questions li { break-inside: avoid; margin-bottom: 0.5rem; }
+
+    /* Language boxes */
+    .lang-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .lang-card { border: 1px solid var(--line); border-radius: 6px; padding: 0.8rem; background: #fafbfc; }
+    .lang-card h4 { margin: 0 0 0.4rem 0; font-size: 0.95rem; color: #34495e; }
+    .lang-card ul { margin: 0; padding-left: 1.1rem; }
+    .lang-card li { margin-bottom: 0.2rem; }
+
+    /* Drills */
+    .drill { border-left: 5px solid; padding: 0.8rem 1rem; margin-bottom: 1rem; background: #fafbfc; border-radius: 0 6px 6px 0; }
+    .drill.r1 { border-left-color: var(--c1); }
+    .drill.r2 { border-left-color: var(--c2); }
+    .drill.r3 { border-left-color: var(--c3); }
+    .drill.r4 { border-left-color: var(--c4); }
+    .drill-head { font-weight: bold; margin-bottom: 0.3rem; }
+    .steps { margin: 0; padding-left: 1.2rem; }
+    .steps li { margin-bottom: 0.25rem; }
+
+    /* Ladder card */
+    .ladder-card { border: 2px dashed #7f8c8d; border-radius: 8px; padding: 1rem; background: #fffdf5; margin: 1rem 0; }
+    .ladder-card h3 { margin-top: 0; text-align: center; }
+    .card-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.6rem; text-align: center; }
+    .card-rung { border: 1px solid var(--line); border-radius: 5px; padding: 0.5rem; font-size: 0.88rem; background: #fff; }
+    .card-rung strong { display: block; margin-bottom: 0.2rem; }
+    .card-phrase { color: #555; font-size: 0.82rem; }
+    .cut-line { text-align: center; color: #7f8c8d; margin-top: 0.6rem; font-size: 0.85rem; }
+
+    /* Self-assessment table */
+    table { width: 100%; border-collapse: collapse; margin-top: 0.5rem; }
+    th, td { border: 1px solid var(--line); padding: 0.5rem; text-align: left; font-size: 0.92rem; }
+    th { background: var(--soft); font-weight: 600; }
+    .tick-cell { text-align: center; width: 14%; cursor: pointer; }
+    .tick-box { display: inline-block; width: 22px; height: 22px; line-height: 20px; border: 2px solid var(--line); border-radius: 4px; font-size: 0.85rem; color: white; transition: all 0.15s; }
+    .tick-cell:hover .tick-box { border-color: var(--accent); }
+    .tick-cell.checked .tick-box { background: var(--accent); border-color: var(--accent); }
+
+    /* Teacher note */
+    .teacher-note { background: #eef7ff; border-left: 5px solid var(--accent); padding: 1rem; border-radius: 0 6px 6px 0; margin-top: 1.5rem; }
+    .teacher-note h3 { margin-top: 0; color: #21618c; }
+    .teacher-note ul { margin: 0.5rem 0 0 0; padding-left: 1.2rem; }
+    .teacher-note li { margin-bottom: 0.35rem; }
+
+    /* Interactive activities */
+    .activity { border: 1px solid var(--line); border-radius: 8px; padding: 1rem; margin-bottom: 1rem; background: #fafbfc; }
+    .activity-title { font-weight: bold; margin-bottom: 0.6rem; font-size: 1.05rem; }
+
+    .btn {
+      background: var(--accent);
+      color: white;
+      border: none;
+      border-radius: 5px;
+      padding: 0.5rem 1rem;
+      font-size: 0.95rem;
+      cursor: pointer;
+      margin-right: 0.5rem;
+      margin-bottom: 0.5rem;
+      transition: background 0.15s;
+    }
+    .btn:hover { background: #217dbb; }
+    .btn.secondary { background: #7f8c8d; }
+    .btn.secondary:hover { background: #616a6b; }
+    .btn.success { background: var(--c4); }
+    .btn.success:hover { background: #1e8449; }
+    .btn.warning { background: var(--c2); }
+    .btn.warning:hover { background: #bf6516; }
+
+    .display-box {
+      background: white;
+      border: 2px solid var(--line);
+      border-radius: 6px;
+      padding: 1rem;
+      margin: 0.8rem 0;
+      min-height: 3rem;
+      font-size: 1.05rem;
+    }
+
+    .phrase-bank { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.6rem 0; }
+    .phrase-chip {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 0.35rem 0.8rem;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: all 0.15s;
+    }
+    .phrase-chip:hover { background: #eaf2f8; border-color: var(--accent); }
+    .phrase-chip.selected { background: var(--accent); color: white; border-color: var(--accent); }
+    .phrase-chip.correct { background: #d4edda; border-color: var(--c4); color: #155724; }
+    .phrase-chip.wrong { background: #f8d7da; border-color: #dc3545; color: #721c24; }
+
+    .feedback { margin-top: 0.5rem; padding: 0.6rem; border-radius: 5px; font-size: 0.95rem; }
+    .feedback.ok { background: #d4edda; color: #155724; }
+    .feedback.no { background: #f8d7da; color: #721c24; }
+    .feedback.info { background: #d1ecf1; color: #0c5460; }
+
+    .timer { font-size: 2rem; font-weight: bold; text-align: center; color: var(--accent); margin: 0.5rem 0; }
+    .timer.low { color: var(--c1); }
+
+    textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 0.7rem;
+      font-family: inherit;
+      font-size: 0.95rem;
+      resize: vertical;
+    }
+
+    .progress-wrap { margin: 0.8rem 0; }
+    .progress-bar { height: 24px; background: var(--line); border-radius: 12px; overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--c4); width: 0%; text-align: center; color: white; line-height: 24px; font-size: 0.85rem; transition: width 0.3s; }
+
+    .quiz-option { display: block; width: 100%; text-align: left; margin-bottom: 0.4rem; }
+
+    .scoreboard { font-weight: bold; color: var(--accent); margin-bottom: 0.5rem; }
+
+    .columns-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    @media (max-width: 700px) {
+      .questions, .lang-grid, .card-grid, .columns-2 { columns: 1; grid-template-columns: 1fr; }
+      .rung-label { width: 90px; font-size: 0.85rem; }
+    }
+
+    @media print {
+      body { background: white; padding: 0; }
+      .page { box-shadow: none; border-radius: 0; max-width: 100%; }
+      .no-break { break-inside: avoid; }
+      .page-break { page-break-before: always; }
+      .btn, .phrase-chip, .tick-cell { cursor: default; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <h1>Social Media & Free Time</h1>
+    <p class="subtitle">A2 Speaking Lesson – The Extension Ladder</p>
+
+    <p><strong>Lesson aim:</strong> Students learn to give longer answers. They start with an opinion and climb the ladder by adding a reason, an example, and a counterpoint.</p>
+
+    <h2>1. The Extension Ladder</h2>
+    <div class="ladder no-break">
+      <div class="rung rung-4">
+        <div class="rung-label">RUNG 4</div>
+        <div class="rung-body">
+          <div class="rung-title">Opinion + Reason + Example + Counterpoint</div>
+          <div class="rung-eg">"I think social media is bad because it takes a lot of time. For example, yesterday I spent two hours on my phone. But some people say it helps them relax."</div>
+        </div>
+      </div>
+      <div class="rung rung-3">
+        <div class="rung-label">RUNG 3</div>
+        <div class="rung-body">
+          <div class="rung-title">Opinion + Reason + Example</div>
+          <div class="rung-eg">"I think social media is bad because it takes a lot of time. For example, yesterday I spent two hours on my phone."</div>
+        </div>
+      </div>
+      <div class="rung rung-2">
+        <div class="rung-label">RUNG 2</div>
+        <div class="rung-body">
+          <div class="rung-title">Opinion + Reason</div>
+          <div class="rung-eg">"I think social media is bad because it takes a lot of time."</div>
+        </div>
+      </div>
+      <div class="rung rung-1">
+        <div class="rung-label">RUNG 1</div>
+        <div class="rung-body">
+          <div class="rung-title">Opinion only</div>
+          <div class="rung-eg">"I think social media is bad."</div>
+        </div>
+      </div>
+    </div>
+
+    <h2>2. Discussion Questions</h2>
+    <ol class="questions">
+      <li>Do you like social media? Why?</li>
+      <li>How much time do you spend on social media every day?</li>
+      <li>What do you usually do in your free time?</li>
+      <li>Do you use your phone in the morning or at night?</li>
+      <li>Is social media good or bad for young people?</li>
+      <li>Do you prefer talking to friends online or face to face?</li>
+      <li>What is your favourite app?</li>
+      <li>Do you watch videos or read posts more?</li>
+      <li>Is it better to go outside or stay inside in your free time?</li>
+      <li>Can social media help you learn English?</li>
+    </ol>
+
+    <h2>3. Language for Each Rung</h2>
+    <div class="lang-grid no-break">
+      <div class="lang-card">
+        <h4>Rung 1 – Give an opinion</h4>
+        <ul>
+          <li>I think (that)… / I don't think (that)…</li>
+          <li>In my opinion, …</li>
+          <li>I like / I don't like …</li>
+          <li>It's good / bad / fun / boring / OK.</li>
+        </ul>
+      </div>
+      <div class="lang-card">
+        <h4>Rung 2 – Add a reason</h4>
+        <ul>
+          <li>…because it takes a lot of time.</li>
+          <li>…because I like / don't like it.</li>
+          <li>…because it's easy / difficult.</li>
+          <li>That's why …</li>
+        </ul>
+      </div>
+      <div class="lang-card">
+        <h4>Rung 3 – Add an example</h4>
+        <ul>
+          <li>For example, …</li>
+          <li>For instance, …</li>
+          <li>Like last weekend, I …</li>
+          <li>Yesterday, I … / One time, I …</li>
+        </ul>
+      </div>
+      <div class="lang-card">
+        <h4>Rung 4 – Add a counterpoint</h4>
+        <ul>
+          <li>But some people say / think …</li>
+          <li>On the other hand, …</li>
+          <li>But my friend / brother says …</li>
+          <li>However, … / Not everyone agrees.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2>4. Pair Drills (5 minutes each)</h2>
+    <p>Use the same questions for each drill. Change partners if you can.</p>
+
+    <div class="drill r1">
+      <div class="drill-head">Drill 1 – Rung 1: Opinion only</div>
+      <ol class="steps">
+        <li>Student A asks a question from the list.</li>
+        <li>Student B answers with <strong>only an opinion</strong>. Example: "I think social media is bad."</li>
+        <li>Student A listens and says: "Thank you." (No follow-up question!)</li>
+        <li>Swap roles. Do 3 questions each.</li>
+      </ol>
+    </div>
+
+    <div class="drill r2">
+      <div class="drill-head">Drill 2 – Rung 2: Opinion + reason</div>
+      <ol class="steps">
+        <li>Student A asks a question.</li>
+        <li>Student B gives an opinion and adds <strong>because…</strong></li>
+        <li>Example: "I think social media is bad because it takes a lot of time."</li>
+        <li>Student A listens, nods, and says "Thank you." (No questions!)</li>
+        <li>Swap roles. Do 3 questions each.</li>
+      </ol>
+    </div>
+
+    <div class="drill r3">
+      <div class="drill-head">Drill 3 – Rung 3: Opinion + reason + example</div>
+      <ol class="steps">
+        <li>Student A asks a question.</li>
+        <li>Student B gives an opinion, a reason, and <strong>for example…</strong></li>
+        <li>Example: "I think social media is bad because it takes a lot of time. For example, yesterday I spent two hours on my phone."</li>
+        <li>Student A listens, nods, and says "Thank you."</li>
+        <li>Swap roles. Do 3 questions each.</li>
+      </ol>
+    </div>
+
+    <div class="drill r4">
+      <div class="drill-head">Drill 4 – Rung 4: Opinion + reason + example + counterpoint</div>
+      <ol class="steps">
+        <li>Student A asks a question.</li>
+        <li>Student B gives opinion, reason, example, and a <strong>counterpoint</strong>.</li>
+        <li>Example: "I think social media is bad because it takes a lot of time. For example, yesterday I spent two hours on my phone. But some people say it helps them relax."</li>
+        <li>Student A listens, nods, and says "Thank you."</li>
+        <li>Swap roles. Do 3 questions each.</li>
+      </ol>
+    </div>
+
+    <h2>5. Ladder Card</h2>
+    <p>Cut this card out and keep it on your desk.</p>
+    <div class="ladder-card no-break">
+      <h3>My Extension Ladder</h3>
+      <div class="card-grid">
+        <div class="card-rung">
+          <strong>Rung 1</strong>
+          <span class="card-phrase">I think …</span>
+        </div>
+        <div class="card-rung">
+          <strong>Rung 2</strong>
+          <span class="card-phrase">… because …</span>
+        </div>
+        <div class="card-rung">
+          <strong>Rung 3</strong>
+          <span class="card-phrase">For example, …</span>
+        </div>
+        <div class="card-rung">
+          <strong>Rung 4</strong>
+          <span class="card-phrase">But some people say …</span>
+        </div>
+      </div>
+      <p class="cut-line">-- cut here --</p>
+    </div>
+
+    <h2>6. Interactive Practice Activities</h2>
+    <p>Do these activities in class, in pairs, or alone on a phone or computer. Your progress is saved automatically.</p>
+
+    <!-- Activity A: Build a Rung 4 Answer -->
+    <div class="activity no-break">
+      <div class="activity-title">Activity A – Build a Rung 4 Answer</div>
+      <p>Click one chip from each box to build a full answer.</p>
+      <div class="columns-2">
+        <div>
+          <h4>Opinion</h4>
+          <div class="phrase-bank" id="builder-opinion">
+            <span class="phrase-chip" data-type="opinion">I think social media is bad</span>
+            <span class="phrase-chip" data-type="opinion">In my opinion, social media is fun</span>
+            <span class="phrase-chip" data-type="opinion">I don't like social media</span>
+          </div>
+        </div>
+        <div>
+          <h4>Reason</h4>
+          <div class="phrase-bank" id="builder-reason">
+            <span class="phrase-chip" data-type="reason">because it takes a lot of time</span>
+            <span class="phrase-chip" data-type="reason">because I can talk to my friends</span>
+            <span class="phrase-chip" data-type="reason">because it's sometimes boring</span>
+          </div>
+        </div>
+        <div>
+          <h4>Example</h4>
+          <div class="phrase-bank" id="builder-example">
+            <span class="phrase-chip" data-type="example">For example, yesterday I spent two hours on my phone</span>
+            <span class="phrase-chip" data-type="example">Like last weekend, I watched videos all evening</span>
+            <span class="phrase-chip" data-type="example">One time, I forgot to do my homework</span>
+          </div>
+        </div>
+        <div>
+          <h4>Counterpoint</h4>
+          <div class="phrase-bank" id="builder-counter">
+            <span class="phrase-chip" data-type="counter">But some people say it helps them relax</span>
+            <span class="phrase-chip" data-type="counter">On the other hand, my brother uses it for English</span>
+            <span class="phrase-chip" data-type="counter">However, not everyone agrees with me</span>
+          </div>
+        </div>
+      </div>
+      <button class="btn" onclick="buildAnswer()">Build my answer</button>
+      <button class="btn secondary" onclick="clearBuilder()">Clear</button>
+      <div class="display-box" id="built-answer">Your Rung 4 answer will appear here.</div>
+      <div id="builder-feedback"></div>
+    </div>
+
+    <!-- Activity B: Random Question Spinner -->
+    <div class="activity no-break">
+      <div class="activity-title">Activity B – Random Question Spinner</div>
+      <p>Click the button. Ask and answer the question with your partner.</p>
+      <button class="btn" onclick="spinQuestion()">Spin a question</button>
+      <div class="display-box" id="random-question">Press the button to get a question.</div>
+      <p><strong>Challenge:</strong> Answer the question at Rung 4 if you can.</p>
+    </div>
+
+    <!-- Activity C: Which Rung? -->
+    <div class="activity no-break">
+      <div class="activity-title">Activity C – Which Rung Is This?</div>
+      <p>Read the answer and click the rung it reaches.</p>
+      <div class="scoreboard" id="quiz-score">Score: 0 / 0</div>
+      <div class="display-box" id="quiz-question">Press "Next" to start.</div>
+      <div id="quiz-options">
+        <button class="btn quiz-option" onclick="checkRung(1)">Rung 1 – Opinion only</button>
+        <button class="btn quiz-option" onclick="checkRung(2)">Rung 2 – Opinion + reason</button>
+        <button class="btn quiz-option" onclick="checkRung(3)">Rung 3 – Opinion + reason + example</button>
+        <button class="btn quiz-option" onclick="checkRung(4)">Rung 4 – Full answer</button>
+      </div>
+      <button class="btn secondary" onclick="nextQuizItem()" style="margin-top:0.5rem;">Next answer</button>
+      <div id="quiz-feedback"></div>
+    </div>
+
+    <!-- Activity D: Level Up -->
+    <div class="activity no-break">
+      <div class="activity-title">Activity D – Level Up!</div>
+      <p>Turn a short answer into a longer one. Click the short answer, then write your Rung 4 version.</p>
+      <button class="btn" onclick="newLevelUp()">New short answer</button>
+      <div class="display-box" id="short-answer">Press "New short answer" to start.</div>
+      <textarea id="levelup-input" rows="3" placeholder="Write your longer answer here (opinion + reason + example + counterpoint)..."></textarea>
+      <br><br>
+      <button class="btn success" onclick="saveLevelUp()">Save my answer</button>
+      <button class="btn secondary" onclick="showSavedLevelUps()">Show my saved answers</button>
+      <div id="levelup-feedback"></div>
+      <div id="saved-levelups" style="margin-top:0.8rem;"></div>
+    </div>
+
+    <!-- Activity E: Match the Phrase -->
+    <div class="activity no-break">
+      <div class="activity-title">Activity E – Match the Phrase to the Rung</div>
+      <p>Click the rung number that matches the phrase.</p>
+      <div class="scoreboard" id="match-score">Score: 0 / 0</div>
+      <div class="display-box" id="match-phrase">Press "Next phrase" to start.</div>
+      <div class="phrase-bank" id="match-buttons">
+        <button class="btn" onclick="checkMatch(1)">Rung 1</button>
+        <button class="btn" onclick="checkMatch(2)">Rung 2</button>
+        <button class="btn" onclick="checkMatch(3)">Rung 3</button>
+        <button class="btn" onclick="checkMatch(4)">Rung 4</button>
+      </div>
+      <button class="btn secondary" onclick="nextMatchItem()">Next phrase</button>
+      <div id="match-feedback"></div>
+    </div>
+
+    <!-- Activity F: Timed Speaking Challenge -->
+    <div class="activity no-break">
+      <div class="activity-title">Activity F – Timed Speaking Challenge</div>
+      <p>Get a question and a target rung. Speak for 30 seconds without stopping.</p>
+      <button class="btn" onclick="startChallenge()">Start challenge</button>
+      <button class="btn warning" onclick="stopTimer()">Stop timer</button>
+      <div class="display-box" id="challenge-task">Press "Start challenge".</div>
+      <div class="timer" id="timer-display">00:30</div>
+      <p>When the timer ends, your partner gives you a score: 1–4 for the rung you reached.</p>
+    </div>
+
+    <h2>7. Self-Assessment</h2>
+    <p>Click the box for the highest rung you reached for each question.</p>
+    <div class="progress-wrap">
+      <div class="progress-bar"><div class="progress-fill" id="progress-fill">0%</div></div>
+    </div>
+    <table id="self-assessment-table">
+      <thead>
+        <tr>
+          <th>Question</th>
+          <th class="tick-cell">Rung 1</th>
+          <th class="tick-cell">Rung 2</th>
+          <th class="tick-cell">Rung 3</th>
+          <th class="tick-cell">Rung 4</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr data-q="1"><td>1. Do you like social media? Why?</td><td class="tick-cell" data-r="1"><span class="tick-box"></span></td><td class="tick-cell" data-r="2"><span class="tick-box"></span></td><td class="tick-cell" data-r="3"><span class="tick-box"></span></td><td class="tick-cell" data-r="4"><span class="tick-box"></span></td></tr>
+        <tr data-q="2"><td>2. How much time do you spend on social media every day?</td><td class="tick-cell" data-r="1"><span class="tick-box"></span></td><td class="tick-cell" data-r="2"><span class="tick-box"></span></td><td class="tick-cell" data-r="3"><span class="tick-box"></span></td><td class="tick-cell" data-r="4"><span class="tick-box"></span></td></tr>
+        <tr data-q="3"><td>3. What do you usually do in your free time?</td><td class="tick-cell" data-r="1"><span class="tick-box"></span></td><td class="tick-cell" data-r="2"><span class="tick-box"></span></td><td class="tick-cell" data-r="3"><span class="tick-box"></span></td><td class="tick-cell" data-r="4"><span class="tick-box"></span></td></tr>
+        <tr data-q="4"><td>4. Do you use your phone in the morning or at night?</td><td class="tick-cell" data-r="1"><span class="tick-box"></span></td><td class="tick-cell" data-r="2"><span class="tick-box"></span></td><td class="tick-cell" data-r="3"><span class="tick-box"></span></td><td class="tick-cell" data-r="4"><span class="tick-box"></span></td></tr>
+        <tr data-q="5"><td>5. Is social media good or bad for young people?</td><td class="tick-cell" data-r="1"><span class="tick-box"></span></td><td class="tick-cell" data-r="2"><span class="tick-box"></span></td><td class="tick-cell" data-r="3"><span class="tick-box"></span></td><td class="tick-cell" data-r="4"><span class="tick-box"></span></td></tr>
+        <tr data-q="6"><td>6. Do you prefer talking to friends online or face to face?</td><td class="tick-cell" data-r="1"><span class="tick-box"></span></td><td class="tick-cell" data-r="2"><span class="tick-box"></span></td><td class="tick-cell" data-r="3"><span class="tick-box"></span></td><td class="tick-cell" data-r="4"><span class="tick-box"></span></td></tr>
+        <tr data-q="7"><td>7. What is your favourite app?</td><td class="tick-cell" data-r="1"><span class="tick-box"></span></td><td class="tick-cell" data-r="2"><span class="tick-box"></span></td><td class="tick-cell" data-r="3"><span class="tick-box"></span></td><td class="tick-cell" data-r="4"><span class="tick-box"></span></td></tr>
+        <tr data-q="8"><td>8. Do you watch videos or read posts more?</td><td class="tick-cell" data-r="1"><span class="tick-box"></span></td><td class="tick-cell" data-r="2"><span class="tick-box"></span></td><td class="tick-cell" data-r="3"><span class="tick-box"></span></td><td class="tick-cell" data-r="4"><span class="tick-box"></span></td></tr>
+        <tr data-q="9"><td>9. Is it better to go outside or stay inside in your free time?</td><td class="tick-cell" data-r="1"><span class="tick-box"></span></td><td class="tick-cell" data-r="2"><span class="tick-box"></span></td><td class="tick-cell" data-r="3"><span class="tick-box"></span></td><td class="tick-cell" data-r="4"><span class="tick-box"></span></td></tr>
+        <tr data-q="10"><td>10. Can social media help you learn English?</td><td class="tick-cell" data-r="1"><span class="tick-box"></span></td><td class="tick-cell" data-r="2"><span class="tick-box"></span></td><td class="tick-cell" data-r="3"><span class="tick-box"></span></td><td class="tick-cell" data-r="4"><span class="tick-box"></span></td></tr>
+      </tbody>
+    </table>
+
+    <h2>8. My Notes</h2>
+    <p>Write your own example answers here. They are saved automatically.</p>
+    <textarea id="student-notes" rows="5" placeholder="My example answers..."></textarea>
+    <p style="font-size:0.85rem;color:#7f8c8d;margin-top:0.4rem;">Progress and notes are saved in this browser only.</p>
+
+    <h2>9. Teacher Note: Withhold the Follow-Up Question</h2>
+    <div class="teacher-note">
+      <h3>Let the student do the extending</h3>
+      <p>When a student stops after three words, our first reaction is often to ask "Why?" Resist that urge. If you ask the follow-up question, <em>you</em> become the one who extends the answer. The goal is for the student to do it alone.</p>
+      <ul>
+        <li><strong>Use silence.</strong> Wait three seconds. Count in your head: one, two, three. Most students will fill the silence.</li>
+        <li><strong>Use your face.</strong> Raise your eyebrows slightly and lean forward a little. This says "I'm listening, keep going" without words.</li>
+        <li><strong>Use a gesture.</strong> A small open-hand movement or a "go on" signal can encourage more talk.</li>
+        <li><strong>Say less.</strong> "Mmm" or "Tell me more" is OK, but do not ask a new question.</li>
+        <li><strong>Point to the ladder.</strong> If a student is stuck, silently point to the next rung on the ladder card.</li>
+        <li><strong>Model once, then step back.</strong> Show the class one full Rung 4 answer, then let them try. Don't rescue them too quickly.</li>
+      </ul>
+      <p><strong>Remember:</strong> The ladder teaches students to carry the conversation themselves. Every time you ask a follow-up question, you are carrying it for them.</p>
+    </div>
+
+    <p style="text-align:center; color:#7f8c8d; margin-top:2rem; font-size:0.85rem;">A2 Extension Ladder | Social Media & Free Time</p>
+  </div>
+
+  <script>
+    // Data
+    const questions = [
+      "Do you like social media? Why?",
+      "How much time do you spend on social media every day?",
+      "What do you usually do in your free time?",
+      "Do you use your phone in the morning or at night?",
+      "Is social media good or bad for young people?",
+      "Do you prefer talking to friends online or face to face?",
+      "What is your favourite app?",
+      "Do you watch videos or read posts more?",
+      "Is it better to go outside or stay inside in your free time?",
+      "Can social media help you learn English?"
+    ];
+
+    const quizItems = [
+      { text: "I think social media is bad.", rung: 1 },
+      { text: "I think social media is bad because it takes a lot of time.", rung: 2 },
+      { text: "I like my phone because I can talk to my friends. For example, yesterday I messaged my cousin.", rung: 3 },
+      { text: "In my opinion, going outside is better because it's healthy. For example, last weekend I walked in the park. But some people prefer staying at home.", rung: 4 },
+      { text: "I don't like TikTok.", rung: 1 },
+      { text: "I don't like TikTok because the videos are too short.", rung: 2 },
+      { text: "I use my phone at night because I can't sleep. For instance, I watched videos until midnight.", rung: 3 },
+      { text: "Social media can help you learn English because there are short videos. For example, I watch English reels every day. But some teachers say it is not real studying.", rung: 4 }
+    ];
+
+    const matchItems = [
+      { text: "I think ...", rung: 1 },
+      { text: "... because ...", rung: 2 },
+      { text: "For example, ...", rung: 3 },
+      { text: "But some people say ...", rung: 4 },
+      { text: "In my opinion, ...", rung: 1 },
+      { text: "That's why ...", rung: 2 },
+      { text: "One time, I ...", rung: 3 },
+      { text: "On the other hand, ...", rung: 4 },
+      { text: "It's boring.", rung: 1 },
+      { text: "Like last weekend, I ...", rung: 3 }
+    ];
+
+    const shortAnswers = [
+      "I like Instagram.",
+      "Social media is bad.",
+      "I use my phone at night.",
+      "I prefer talking face to face.",
+      "YouTube is my favourite app.",
+      "Going outside is better.",
+      "Social media can help with English."
+    ];
+
+    // Activity A: Builder
+    document.querySelectorAll('.phrase-chip').forEach(chip => {
+      chip.addEventListener('click', function() {
+        const type = this.dataset.type;
+        document.querySelectorAll(`.phrase-chip[data-type="${type}"]`).forEach(c => c.classList.remove('selected'));
+        this.classList.add('selected');
+      });
+    });
+
+    function buildAnswer() {
+      const parts = ['opinion','reason','example','counter'].map(t => {
+        const sel = document.querySelector(`#builder-${t} .phrase-chip.selected`);
+        return sel ? sel.textContent : null;
+      });
+      if (parts.includes(null)) {
+        document.getElementById('builder-feedback').innerHTML = '<div class="feedback no">Choose one chip from each box.</div>';
+        return;
+      }
+      const answer = parts.join('. ') + '.';
+      document.getElementById('built-answer').textContent = answer;
+      document.getElementById('builder-feedback').innerHTML = '<div class="feedback ok">Great! That is a Rung 4 answer.</div>';
+    }
+
+    function clearBuilder() {
+      document.querySelectorAll('.phrase-chip').forEach(c => c.classList.remove('selected'));
+      document.getElementById('built-answer').textContent = 'Your Rung 4 answer will appear here.';
+      document.getElementById('builder-feedback').innerHTML = '';
+    }
+
+    // Activity B: Spinner
+    function spinQuestion() {
+      const q = questions[Math.floor(Math.random() * questions.length)];
+      document.getElementById('random-question').textContent = q;
+    }
+
+    // Activity C: Which Rung?
+    let quizIndex = -1;
+    let quizScore = 0;
+    let quizTotal = 0;
+
+    function nextQuizItem() {
+      quizIndex = Math.floor(Math.random() * quizItems.length);
+      document.getElementById('quiz-question').textContent = quizItems[quizIndex].text;
+      document.getElementById('quiz-feedback').innerHTML = '';
+    }
+
+    function checkRung(rung) {
+      if (quizIndex === -1) {
+        document.getElementById('quiz-feedback').innerHTML = '<div class="feedback info">Press "Next answer" first.</div>';
+        return;
+      }
+      quizTotal++;
+      if (rung === quizItems[quizIndex].rung) {
+        quizScore++;
+        document.getElementById('quiz-feedback').innerHTML = '<div class="feedback ok">Correct!</div>';
+      } else {
+        document.getElementById('quiz-feedback').innerHTML = `<div class="feedback no">Not quite. This is Rung ${quizItems[quizIndex].rung}.</div>`;
+      }
+      document.getElementById('quiz-score').textContent = `Score: ${quizScore} / ${quizTotal}`;
+    }
+
+    // Activity D: Level Up
+    function newLevelUp() {
+      const sa = shortAnswers[Math.floor(Math.random() * shortAnswers.length)];
+      document.getElementById('short-answer').textContent = sa;
+      document.getElementById('levelup-input').value = '';
+      document.getElementById('levelup-feedback').innerHTML = '';
+    }
+
+    function saveLevelUp() {
+      const ans = document.getElementById('levelup-input').value.trim();
+      if (!ans) {
+        document.getElementById('levelup-feedback').innerHTML = '<div class="feedback no">Write your answer first.</div>';
+        return;
+      }
+      const saved = JSON.parse(localStorage.getItem('levelups') || '[]');
+      saved.push({ short: document.getElementById('short-answer').textContent, long: ans });
+      localStorage.setItem('levelups', JSON.stringify(saved));
+      document.getElementById('levelup-feedback').innerHTML = '<div class="feedback ok">Saved!</div>';
+      showSavedLevelUps();
+    }
+
+    function showSavedLevelUps() {
+      const saved = JSON.parse(localStorage.getItem('levelups') || '[]');
+      const box = document.getElementById('saved-levelups');
+      if (saved.length === 0) { box.innerHTML = '<p style="color:#7f8c8d;">No saved answers yet.</p>'; return; }
+      box.innerHTML = '<h4>My saved answers</h4>' + saved.map((item, i) =>
+        `<div style="background:white;border:1px solid var(--line);border-radius:5px;padding:0.6rem;margin-bottom:0.5rem;">
+          <strong>${i+1}. Short:</strong> ${item.short}<br>
+          <strong>Long:</strong> ${item.long}
+         </div>`
+      ).join('');
+    }
+
+    // Activity E: Match
+    let matchIndex = -1;
+    let matchScore = 0;
+    let matchTotal = 0;
+
+    function nextMatchItem() {
+      matchIndex = Math.floor(Math.random() * matchItems.length);
+      document.getElementById('match-phrase').textContent = matchItems[matchIndex].text;
+      document.getElementById('match-feedback').innerHTML = '';
+    }
+
+    function checkMatch(rung) {
+      if (matchIndex === -1) {
+        document.getElementById('match-feedback').innerHTML = '<div class="feedback info">Press "Next phrase" first.</div>';
+        return;
+      }
+      matchTotal++;
+      if (rung === matchItems[matchIndex].rung) {
+        matchScore++;
+        document.getElementById('match-feedback').innerHTML = '<div class="feedback ok">Correct!</div>';
+      } else {
+        document.getElementById('match-feedback').innerHTML = `<div class="feedback no">Not quite. This is Rung ${matchItems[matchIndex].rung}.</div>`;
+      }
+      document.getElementById('match-score').textContent = `Score: ${matchScore} / ${matchTotal}`;
+    }
+
+    // Activity F: Timer
+    let timerId = null;
+    let timeLeft = 30;
+
+    function startChallenge() {
+      stopTimer();
+      const q = questions[Math.floor(Math.random() * questions.length)];
+      const rung = Math.floor(Math.random() * 4) + 1;
+      document.getElementById('challenge-task').innerHTML = `<strong>Question:</strong> ${q}<br><strong>Target:</strong> Reach Rung ${rung}`;
+      timeLeft = 30;
+      updateTimerDisplay();
+      timerId = setInterval(() => {
+        timeLeft--;
+        updateTimerDisplay();
+        if (timeLeft <= 0) stopTimer();
+      }, 1000);
+    }
+
+    function stopTimer() {
+      if (timerId) clearInterval(timerId);
+      timerId = null;
+      if (timeLeft <= 0) document.getElementById('timer-display').textContent = "Time's up!";
+    }
+
+    function updateTimerDisplay() {
+      const disp = document.getElementById('timer-display');
+      disp.textContent = `00:${timeLeft.toString().padStart(2, '0')}`;
+      disp.classList.toggle('low', timeLeft <= 10);
+    }
+
+    // Self-assessment
+    const storageKey = 'ladderAssessment';
+
+    function loadAssessment() {
+      const saved = JSON.parse(localStorage.getItem(storageKey) || '{}');
+      document.querySelectorAll('#self-assessment-table tbody tr').forEach(row => {
+        const q = row.dataset.q;
+        const rung = saved[q];
+        if (rung) {
+          const cell = row.querySelector(`.tick-cell[data-r="${rung}"]`);
+          if (cell) cell.classList.add('checked');
+        }
+      });
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const rows = document.querySelectorAll('#self-assessment-table tbody tr');
+      let completed = 0;
+      rows.forEach(row => {
+        if (row.querySelector('.tick-cell.checked')) completed++;
+      });
+      const pct = Math.round((completed / rows.length) * 100);
+      const fill = document.getElementById('progress-fill');
+      fill.style.width = pct + '%';
+      fill.textContent = pct + '%';
+    }
+
+    document.querySelectorAll('#self-assessment-table .tick-cell').forEach(cell => {
+      cell.addEventListener('click', function() {
+        const row = this.closest('tr');
+        row.querySelectorAll('.tick-cell').forEach(c => c.classList.remove('checked'));
+        this.classList.add('checked');
+        const saved = JSON.parse(localStorage.getItem(storageKey) || '{}');
+        saved[row.dataset.q] = parseInt(this.dataset.r);
+        localStorage.setItem(storageKey, JSON.stringify(saved));
+        updateProgress();
+      });
+    });
+
+    // Notes
+    const notesArea = document.getElementById('student-notes');
+    notesArea.value = localStorage.getItem('ladderNotes') || '';
+    notesArea.addEventListener('input', () => {
+      localStorage.setItem('ladderNotes', notesArea.value);
+    });
+
+    // Init
+    document.addEventListener('DOMContentLoaded', () => {
+      loadAssessment();
+      showSavedLevelUps();
+    });
+  </script>
+</body>
+</html>
